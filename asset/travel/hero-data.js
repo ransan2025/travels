@@ -1891,11 +1891,11 @@ const heroLiveData = {
 
             priority: 3,
 
-            startMonth: 11,
+            startMonth: 12,
             startDay: 22,
 
-            endMonth: 11,
-            endDay: 26,
+            endMonth: 12,
+            endDay: 27,
 
             icon: "🎄",
 
