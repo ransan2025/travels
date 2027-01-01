@@ -1,0 +1,116 @@
+/* RanSan — shared palette for the two public metric collections.
+   Scoped to the existing trust cards; no global heading or booking styles. */
+#why-ransan [data-rs-metric="travelers"], #about [data-rs-metric="travelers"] {
+    --stat-color:#075cbd; --stat-light:#0284c7; --stat-rgb:37,99,235; --stat-tint:#eff6ff; --stat-line:#38bdf8;
+}
+#why-ransan [data-rs-metric="fleet"], #about [data-rs-metric="fleet"] {
+    --stat-color:#6d28d9; --stat-light:#8b3bd9; --stat-rgb:124,58,237; --stat-tint:#f5f3ff; --stat-line:#c084fc;
+}
+#why-ransan [data-rs-metric="reviews"], #about [data-rs-metric="reviews"] {
+    --stat-color:#08765c; --stat-light:#059669; --stat-rgb:5,150,105; --stat-tint:#ecfdf5; --stat-line:#34d399;
+}
+#why-ransan [data-rs-metric="support"], #about [data-rs-metric="support"] {
+    --stat-color:#b45309; --stat-light:#dc6c15; --stat-rgb:217,119,6; --stat-tint:#fff7ed; --stat-line:#fbbf24;
+}
+/* WHY TRAVELERS: three compact individual feature tiles instead of flat text. */
+#why-ransan .rs-why-trust-strip {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    width:min(800px,100%); max-width:100%; box-sizing:border-box;
+    gap:12px; padding:0; margin:28px auto 0; background:none;
+    border:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+    overflow:visible; align-items:stretch;
+}
+#why-ransan .rs-why-trust-separator { display:none; }
+#why-ransan .rs-why-trust-stat {
+    min-width:0; display:flex; align-items:center; gap:13px;
+    padding:16px 14px; text-align:left; box-sizing:border-box;
+    border:1px solid rgba(var(--stat-rgb),.17); border-radius:18px;
+    background:radial-gradient(ellipse at 100% 0%,rgba(var(--stat-rgb),.11),transparent 70%),linear-gradient(140deg,#fff,var(--stat-tint));
+    box-shadow:0 8px 24px rgba(var(--stat-rgb),.06),inset 0 1px 0 #fff;
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+#why-ransan .rs-why-trust-stat .rs-trust-stat-icon {
+    width:44px;height:44px;flex:0 0 44px;font-size:20px;border-radius:13px;
+    border:1px solid rgba(var(--stat-rgb),.13);
+    background:linear-gradient(145deg,rgba(var(--stat-rgb),.16),rgba(var(--stat-rgb),.05));
+    box-shadow:inset 0 1px 0 #fff;
+}
+#why-ransan .rs-why-trust-stat div { min-width:0; gap:5px; }
+#why-ransan .rs-why-trust-stat strong {
+    display:inline-block; font-size:clamp(21px,3.2vw,32px); font-weight:900;
+    letter-spacing:-.045em; line-height:1.06; color:var(--stat-color);
+    font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+#why-ransan .rs-why-trust-stat small {
+    color:#52657a;font-size:12px;font-weight:700;line-height:1.35;
+    white-space:normal; overflow-wrap:normal;
+}
+/* TRUST AT A GLANCE: distinct surfaces, pill labels, accent numbers and icon. */
+#about .rs-metric-card .rs-metric-card-inner {
+    border:1px solid rgba(var(--stat-rgb),.20);
+    background:radial-gradient(ellipse at top right,rgba(var(--stat-rgb),.115),transparent 70%),linear-gradient(165deg,var(--stat-tint),#fff 74%);
+    box-shadow:0 16px 40px rgba(var(--stat-rgb),.065),inset 0 1px 0 #fff;
+    min-height:255px;
+}
+#about .rs-metric-card .rs-metric-badge {
+    color:var(--stat-color); background:rgba(var(--stat-rgb),.075);
+    border:1px solid rgba(var(--stat-rgb),.19); padding:7px 11px;
+    font-weight:800; letter-spacing:.045em;
+}
+#about .rs-metric-card .rs-metric-icon {
+    color:var(--stat-color);border:1px solid rgba(var(--stat-rgb),.15);
+    background:linear-gradient(145deg,rgba(var(--stat-rgb),.15),rgba(var(--stat-rgb),.035));
+    box-shadow:inset 0 1px 0 #fff;
+}
+#about .rs-metric-card .rs-metric-value-wrap { margin-top:25px; }
+#about .rs-metric-card .rs-metric-value-label { display:none; }
+#about .rs-metric-card .rs-metric-value-wrap h3 {
+    display:inline-block; color:var(--stat-color);
+    font-size:clamp(35px,4.15vw,52px);font-weight:900;
+    font-variant-numeric:tabular-nums;letter-spacing:-.055em;line-height:1.08;
+    white-space:nowrap;
+}
+#about .rs-metric-card .rs-metric-detail { color:#607287; font-size:12px; }
+#about .rs-metric-card .rs-metric-line {
+    left:20px;right:20px;height:4px;
+    background:linear-gradient(90deg,var(--stat-color),var(--stat-line));
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)) {
+    #why-ransan .rs-why-trust-stat strong, #about .rs-metric-card .rs-metric-value-wrap h3 {
+        background:linear-gradient(120deg,var(--stat-color) 10%,var(--stat-light) 95%);
+        -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+}
+@media (hover:hover) and (pointer:fine) {
+    #why-ransan .rs-why-trust-stat:hover {
+        transform:translateY(-3px);border-color:rgba(var(--stat-rgb),.35);
+        box-shadow:0 12px 28px rgba(var(--stat-rgb),.13);
+    }
+    #about .rs-metric-card:hover .rs-metric-card-inner {
+        border-color:rgba(var(--stat-rgb),.35);
+        box-shadow:0 18px 40px rgba(var(--stat-rgb),.12);
+    }
+}
+@media(max-width:700px) {
+    #why-ransan .rs-why-trust-strip { gap:8px; }
+    #why-ransan .rs-why-trust-stat { flex-direction:column;align-items:flex-start;gap:8px;padding:12px 10px; }
+    #why-ransan .rs-why-trust-stat .rs-trust-stat-icon { width:34px;height:34px;flex:0 0 34px;font-size:16px;border-radius:10px; }
+    #why-ransan .rs-why-trust-stat strong { font-size:clamp(19px,5vw,27px); }
+    #why-ransan .rs-why-trust-stat small { font-size:11px; }
+    #about .rs-metric-card .rs-metric-card-inner { min-height:215px; }
+    #about .rs-metric-card .rs-metric-value-wrap h3 { font-size:clamp(31px,9vw,42px); }
+}
+@media(max-width:350px) {
+    #why-ransan .rs-why-trust-strip { grid-template-columns:1fr; }
+    #why-ransan .rs-why-trust-stat { flex-direction:row;align-items:center; }
+    #about .rs-metric-card .rs-metric-card-inner { min-height:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+    #why-ransan .rs-why-trust-stat,#about .rs-metric-card .rs-metric-card-inner { transition:none;transform:none!important; }
+}
+@media (forced-colors:active) {
+    #why-ransan .rs-why-trust-stat strong,#about .rs-metric-card .rs-metric-value-wrap h3 { background:none;color:CanvasText; }
+}
+
+/* Existing hero CTA destinations now have real anchors, clear of the fixed header. */
+#services #book,#services #ticket,#services #package,#services #rental { scroll-margin-top:110px; }

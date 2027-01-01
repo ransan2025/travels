@@ -1,0 +1,21 @@
+.rs-destination-switch {
+    display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 12px;
+    padding:6px; width:max-content; max-width:100%; border:1px solid rgba(148,163,184,.32);
+    border-radius:14px; background:rgba(148,163,184,.10);
+}
+.rs-destination-switch button {
+    border:0; background:transparent; color:inherit; font:inherit; font-size:14px;
+    font-weight:650; padding:10px 16px; border-radius:10px; cursor:pointer;
+}
+.rs-destination-switch button.active {
+    background:linear-gradient(135deg,#2563eb,#0891b2); color:white;
+    box-shadow:0 4px 12px rgba(37,99,235,.28);
+}
+.rs-destination-switch button:focus-visible {outline:2px solid #38bdf8;outline-offset:2px}
+@media(max-width:500px){
+    .rs-destination-switch{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+    .rs-destination-switch button{font-size:12px;padding:10px 4px;white-space:nowrap}
+}
+
+#heroTrustTicker .hero-trust-wrap{margin:8px 0 4px}
+#heroTrustTicker .hero-trust-message{padding:7px 13px;font-size:12px}
