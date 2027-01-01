@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#0b1221">
+    <meta name="color-scheme" content="dark">
+    <title>Website Studio | RanSan Travels</title>
+    <script src="dashboard/auth-guard.js"></script>
+    <link rel="stylesheet" href="dashboard/website-settings.css?v=6">
+    <script src="asset/travel/config.js?v=9" defer></script>
+    <script src="asset/travel/hero-data.js" defer></script>
+    <link rel="stylesheet" href="dashboard/package-pricing.css?v=6">
+    <script src="dashboard/package-pricing.js?v=22" defer></script>
+    <link rel="stylesheet" href="dashboard/studio-admin.css?v=24">
+    <script src="asset/travel/studio-pages.js?v=7" defer></script>
+    <script src="asset/travel/studio-shared.js?v=9" defer></script>
+    <script src="dashboard/studio-seo.js?v=13" defer></script>
+    <script src="asset/travel/reviews-data.js?v=12" defer></script>
+    <script src="dashboard/studio-admin.js?v=24" defer></script>
+    <script src="dashboard/website-settings.js?v=8" defer></script>
+</head>
+<body>
+<main class="ws-shell">
+    <header class="ws-header">
+        <a href="dashboard.html" class="ws-back"><span aria-hidden="true">←</span> Dashboard</a>
+        <div class="ws-brand">
+            <img src="asset/travel/ransan-logo.png" alt="RanSan Travels">
+            <div><strong>RanSan Travels</strong><span>Website management</span></div>
+        </div>
+        <span id="wsEnv" class="ws-env"></span>
+    </header>
+
+    <section class="ws-intro">
+        <div class="ws-intro-content">
+            <h1>RanSan Website Studio</h1>
+            <p>Manage website content, supplier pricing, media, campaigns and SEO from one workspace.</p>
+        </div>
+        <button type="button" id="wsRefresh" class="ws-secondary"><span class="ws-refresh-icon" aria-hidden="true">↻</span> Refresh data</button>
+    </section>
+
+    <p id="wsStatus" class="ws-status" role="status" aria-live="polite">Connecting to Apps Script…</p>
+
+    <div class="wst-layout">
+    <nav class="ws-tabs" aria-label="Website content sections">
+        <button type="button" data-tab="hero" class="ws-tab active" aria-pressed="true" aria-controls="wsPanel">
+            <span class="ws-tab-icon" aria-hidden="true">✦</span>
+            <span class="ws-tab-copy"><strong>Hero &amp; live content</strong><small>Headlines, campaigns &amp; messages</small></span>
+            <span id="wsHeroCount" class="ws-tab-count" aria-label="Content groups"></span>
+        </button>
+        <button type="button" data-tab="packages" class="ws-tab" aria-pressed="false" aria-controls="wsPanel">
+            <span class="ws-tab-icon" aria-hidden="true">✈</span>
+            <span class="ws-tab-copy"><strong>Holiday packages</strong><small>Domestic &amp; international</small></span>
+            <span id="wsPackageCount" class="ws-tab-count"></span>
+        </button>
+        <button type="button" data-tab="rentals" class="ws-tab" aria-pressed="false" aria-controls="wsPanel">
+            <span class="ws-tab-icon" aria-hidden="true">🚘</span>
+            <span class="ws-tab-copy"><strong>Premium car rentals</strong><small>Fleet, rates &amp; availability</small></span>
+            <span id="wsRentalCount" class="ws-tab-count"></span>
+        </button>
+        <button type="button" data-tab="media" class="ws-tab" aria-pressed="false" aria-controls="wsPanel"><span class="ws-tab-icon" aria-hidden="true">▧</span><span class="ws-tab-copy"><strong>Media Manager</strong><small>Upload, reuse & replace photos</small></span></button>
+        <button type="button" data-tab="reviews" class="ws-tab" aria-pressed="false" aria-controls="wsPanel"><span class="ws-tab-icon" aria-hidden="true">★</span><span class="ws-tab-copy"><strong>Reviews &amp; Gallery</strong><small>Verified reviews &amp; photos</small></span></button>
+        <button type="button" data-tab="pricing" class="ws-tab" aria-pressed="false" aria-controls="wsPanel"><span class="ws-tab-icon" aria-hidden="true">₹</span><span class="ws-tab-copy"><strong>Pricing & Quotations</strong><small>Private costs & quotes</small></span></button>
+        <button type="button" data-tab="paymentSync" class="ws-tab" aria-pressed="false" aria-controls="wsPanel">
+            <span class="ws-tab-icon" aria-hidden="true">⟳</span>
+            <span class="ws-tab-copy"><strong>Payment Sync</strong><small>Razorpay recovery &amp; activity</small></span>
+        </button>
+        <button type="button" data-tab="whatsapp" class="ws-tab" aria-pressed="false" aria-controls="wsPanel"><span class="ws-tab-icon" aria-hidden="true">✉</span><span class="ws-tab-copy"><strong>WhatsApp Campaigns</strong><small>Consent, templates & history</small></span></button>
+        <button type="button" data-tab="seo" class="ws-tab" aria-pressed="false" aria-controls="wsPanel"><span class="ws-tab-icon" aria-hidden="true">⌕</span><span class="ws-tab-copy"><strong>SEO Manager</strong><small>Metadata & static pages</small></span></button>
+        <button type="button" data-tab="campaigns" class="ws-tab" aria-pressed="false" aria-controls="wsPanel"><span class="ws-tab-icon" aria-hidden="true">◷</span><span class="ws-tab-copy"><strong>Campaign Calendar</strong><small>Schedule & preview offers</small></span></button>
+        <button type="button" data-tab="analytics" class="ws-tab" aria-pressed="false" aria-controls="wsPanel"><span class="ws-tab-icon" aria-hidden="true">▥</span><span class="ws-tab-copy"><strong>Website Analytics</strong><small>Views & enquiry events</small></span></button>
+        <button type="button" data-tab="content" class="ws-tab" aria-pressed="false" aria-controls="wsPanel"><span class="ws-tab-icon" aria-hidden="true">≡</span><span class="ws-tab-copy"><strong>FAQ & Content</strong><small>Languages & trust metrics</small></span></button>
+        <button type="button" data-tab="history" class="ws-tab" aria-pressed="false" aria-controls="wsPanel"><span class="ws-tab-icon" aria-hidden="true">↶</span><span class="ws-tab-copy"><strong>Backup & History</strong><small>Restore & diagnostics</small></span></button>
+    </nav>
+
+    <section class="ws-workspace" id="wsWorkspace" data-tab="hero" aria-busy="true">
+        <div id="wsPanel"></div>
+    </section>
+    </div>
+</main>
+
+<!-- Native dialog keeps the catalogue visible behind the editor and traps focus. -->
+<dialog id="wsRecordDialog" class="ws-record-dialog" aria-labelledby="wsRecordTitle"></dialog>
+<!-- Confirmation dialog: stacked above catalogue editor, with safe cancel default. -->
+<dialog id="wsConfirmDialog" class="ws-confirm-dialog" aria-labelledby="wsConfirmTitle" aria-describedby="wsConfirmMessage">
+    <div class="ws-confirm-content">
+        <header class="ws-confirm-head">
+            <span id="wsConfirmIcon" class="ws-confirm-icon" aria-hidden="true">!</span>
+            <div><span id="wsConfirmEnv" class="ws-confirm-env"></span><h2 id="wsConfirmTitle">Please confirm</h2></div>
+        </header>
+        <p id="wsConfirmMessage"></p>
+        <footer class="ws-confirm-actions">
+            <button type="button" id="wsConfirmCancel" class="ws-secondary" autofocus>Cancel</button>
+            <button type="button" id="wsConfirmAccept" class="ws-confirm-accept">Confirm</button>
+        </footer>
+    </div>
+</dialog>
+<!-- Operation dialog stays above the record editor while the server request is pending. -->
+<dialog id="wsOperationDialog" class="ws-operation-dialog" aria-labelledby="wsOperationTitle" aria-describedby="wsOperationMessage">
+    <header class="ws-operation-head">
+        <span class="ws-operation-icon" aria-hidden="true">↻</span>
+        <h2 id="wsOperationTitle">Preparing your workspace</h2>
+    </header>
+    <div class="ws-operation-body">
+        <div class="ws-operation-progress">
+            <div class="ws-operation-meter">
+                <div id="wsOperationRing" class="ws-operation-ring" role="progressbar" aria-label="Estimated operation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <span id="wsOperationPercent">0%</span>
+                </div>
+                <small>Estimated</small>
+            </div>
+            <div class="ws-operation-copy">
+                <strong id="wsOperationMessage" role="status" aria-live="polite">Loading website settings…</strong>
+                <p id="wsOperationHint">Waiting for the server response.</p>
+            </div>
+        </div>
+        <ol class="ws-operation-steps" aria-label="Operation stages">
+            <li id="wsOperationStep1" data-state="active"><span>1</span><strong>Process current request</strong></li>
+            <li id="wsOperationStep2" data-state="pending"><span>2</span><strong>Update website workspace</strong></li>
+        </ol>
+        <p class="ws-operation-note">RanSan Travels · Please keep this page open.</p>
+    </div>
+</dialog>
+<div id="wsToastHost" class="ws-toast-stack" aria-hidden="true"></div>
+</body>
+</html>

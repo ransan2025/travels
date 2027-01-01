@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#112b52">
+<title>Secure booking payment · RanSan Travels</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;font:500 15px/1.55 system-ui,sans-serif;color:#173052;background:radial-gradient(ellipse at 18% 2%,#daf6fc,transparent 53%),radial-gradient(ellipse at 100% 81%,#e0e7ff,transparent 54%),#f4f7fa}
+main{max-width:544px;padding:clamp(12px,5vw,32px) 16px;margin:auto}
+header,.brand,.line,.flight{display:flex;align-items:center;gap:12px}
+header,.line,.flight{justify-content:space-between}
+header{padding:8px 4px 22px}.brand{font-weight:850;letter-spacing:-.55px;font-size:20px}
+img{border-radius:12px;border:1px solid #d7e5f3;object-fit:contain;background:white}
+#env{font-weight:800;font-size:12px;border-radius:40px;background:#fff0c5;color:#7b4f0b;padding:6px 13px}
+article{border-radius:26px;box-shadow:0 22px 65px #1b36681c;border:1px solid #dfe9f3;overflow:hidden;background:white}
+.hero{color:#fff;padding:26px;background:radial-gradient(circle at 90% 12%,#15908a88,transparent 60%),linear-gradient(127deg,#0c2349,#254c85)}
+.flight{font-size:11px;font-weight:750;color:#baf6eb;text-transform:uppercase;letter-spacing:1.7px}
+.flight svg{width:75px;height:28px}
+h1{font:780 clamp(24px,5vw,31px)/1.24 system-ui;letter-spacing:-.7px;margin:13px 0 6px}
+p{margin:0;overflow-wrap:anywhere}#ref{color:#d5e7ff;font-size:14px}
+.content{padding:24px}.line{color:#54667b;padding:7px 0;flex-wrap:wrap}.line strong{color:#142a4a}
+.sum{background:#ecf4ff;padding:18px;border-radius:16px;display:flex;flex-direction:column;margin:11px 0}
+.sum span{font-weight:700;font-size:13px;color:#315890}.sum strong{font-size:34px;color:#173c8d;letter-spacing:-1px}
+#expiry,footer{font-size:13px;color:#526681}#expiry{margin:10px 0}
+#status{font-size:14px;color:#29507a;background:#f0f6fb;padding:13px 15px;border-radius:12px}
+#status[data-tone=error]{color:#912e2b;background:#fff0e8}#status[data-tone=paid]{color:#036348;background:#dbf7ed}
+button{padding:15px;width:100%;font:750 15px/1.4 system-ui;color:white;background:linear-gradient(115deg,#2546bb,#086ba0);cursor:pointer;border:0;border-radius:13px;margin-top:14px}
+#check{color:#21537d;background:#fff;border:1px solid #cfdfea;margin-top:9px}
+button:focus-visible{outline:3px solid #138874;outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}
+footer{padding:19px 8px;text-align:center}footer a{color:#225690;font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:405px){.hero,.content{padding:19px}.brand{font-size:17px}.sum strong{font-size:28px}}
+</style>
+<script src="asset/travel/config.js?v=9" defer></script>
+<script src="asset/travel/pay.js?v=23" defer></script>
+</head>
+<body>
+<main>
+<header><div class="brand"><img src="asset/travel/ransan-logo.png" alt="" width="42" height="42">RanSan Travels</div><span id="env" hidden>TEST</span></header>
+<article>
+<div class="hero">
+<div class="flight">Booking payment<svg aria-hidden="true" viewBox="0 0 78 28" fill="none" stroke="currentColor"><path d="M2 24Q37 -6 56 14" stroke-dasharray="3 4"/><circle cx="3" cy="24" r="2"/><path d="m61 9-7-7 3-1 12 6 7-1q3 1 0 3l-7 1-9 10-3 1 5-10-8 1-3 3-1-6z" fill="currentColor"/></svg></div>
+<h1 id="title">Checking your request…</h1>
+<p id="ref">RanSan Travels · Secure checkout</p>
+</div>
+<div class="content">
+<div id="detail" hidden>
+<div class="line">Booking total <strong id="total"></strong></div>
+<div class="line">Previously paid <strong id="paid"></strong></div>
+<div class="sum"><span id="amountLabel">Outstanding balance</span><strong id="amount"></strong></div>
+<p id="expiry"></p>
+</div>
+<p role="status" aria-live="polite" id="status">Checking the latest booking balance.</p>
+<button id="pay" hidden>Pay securely with Razorpay</button>
+<button id="check" hidden>Check Payment</button>
+<noscript>Turn on JavaScript to use this payment page.</noscript>
+</div></article>
+<footer>Keep this link private. Never share your OTP or UPI PIN.<br><a href="index.html#location">Contact RanSan</a> · <a href="customer.html">Customer portal</a></footer>
+</main>
+</body>
+</html>
