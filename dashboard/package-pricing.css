@@ -1,0 +1,66 @@
+/* Private package desk; scoped to the existing Website Settings catalogue. */
+.ws-pricing-host { margin:18px 0 20px;min-width:0 }
+.ws-pricing-panel { border:1px solid #5d4d38;border-radius:18px;background:linear-gradient(125deg,#211f34,#16283b 60%,#182f35);overflow:hidden }
+.ws-pricing-summary { cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:13px;padding:17px 19px;list-style:none }
+.ws-pricing-summary::-webkit-details-marker { display:none }
+.ws-pricing-summary strong,.ws-pricing-summary small { display:block }
+.ws-pricing-summary strong { color:#f9e2b7;font-size:16px }
+.ws-pricing-summary small { font-size:11px;color:#a9bdd2;margin-top:5px;font-weight:500 }
+.ws-pricing-summary::after { content:"⌄";font-size:22px;color:#e9c78f;line-height:1 }
+.ws-pricing-panel[open] .ws-pricing-summary::after { transform:rotate(180deg) }
+.ws-pricing-badge { margin-left:auto;display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#4a3928;color:#fbd88f;border:1px solid #7c603c;font-size:10px;font-weight:750;white-space:nowrap }
+.ws-pricing-body { padding:19px;border-top:1px solid #4c5060 }
+.ws-pricing-note { font-size:12px;line-height:1.6;margin:0 0 15px;padding:10px 13px;border:1px solid #695c3e;background:#352b20;color:#f4d49a;border-radius:11px }
+.ws-pricing-head { display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px }
+.ws-pricing-head select { flex:1;min-width:210px;max-width:100% }
+.ws-pricing-preview { background:#101d2e;border:1px solid #37485e;border-radius:12px;padding:13px;display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap;margin-bottom:14px }
+.ws-pricing-preview strong { font-size:15px;color:#eef4fe }
+.ws-pricing-preview>span:not(.ws-pricing-badge) { font-size:12px;flex-basis:100%;color:#afc0d3;line-height:1.5;order:2 }
+.ws-pricing-form { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:15px }
+.ws-pricing-form .ws-field { min-width:0 }
+.ws-pricing-image { grid-column:span 1 }
+.ws-pricing-result { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px }
+.ws-pricing-kpi { --kpi:#abd8ff;--krgb:96,165,250;min-width:0;padding:12px 13px;border:1px solid rgba(var(--krgb),.32);border-radius:13px;background:linear-gradient(135deg,rgba(var(--krgb),.17),#142034) }
+.ws-pricing-kpi[data-tone=violet] { --kpi:#d3c0ff;--krgb:167,139,250 }
+.ws-pricing-kpi[data-tone=amber] { --kpi:#ffda96;--krgb:251,191,36 }
+.ws-pricing-kpi[data-tone=green] { --kpi:#a4f5cd;--krgb:34,197,94 }
+.ws-pricing-kpi[data-tone=teal] { --kpi:#a5f3e6;--krgb:45,212,191 }
+.ws-pricing-kpi[data-tone=rose] { --kpi:#ffc1e0;--krgb:244,114,182 }
+.ws-pricing-kpi small { display:block;color:#b1c2d4;font-size:11px;margin-bottom:6px }
+.ws-pricing-kpi strong { color:var(--kpi);font-size:clamp(17px,2vw,25px);font-weight:850;line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums }
+.ws-pricing-feedback { min-height:22px;color:#b5e9d1;font-size:12px;margin:10px 0 }
+.ws-pricing-feedback[data-state=error] { color:#ffb5c5 }
+.ws-pricing-feedback[data-state=warn] { color:#ffdb90 }
+.ws-pricing-actions { gap:9px;flex-wrap:wrap }
+.ws-pricing-share { margin-top:17px;padding-top:17px;border-top:1px solid #42516b }
+.ws-pricing-share h3 { font-size:15px;color:#9ee5d8;margin-bottom:5px }
+.ws-pricing-share textarea { display:block;width:100%;max-width:100%;margin-top:12px;border:1px solid #3d536c;background:#101d2f;border-radius:11px;color:#ddebf9;padding:12px;font:inherit;line-height:1.55;resize:vertical;min-height:110px }
+.ws-pricing-share a { display:inline-flex;align-items:center;text-decoration:none }
+@media(max-width:850px){.ws-pricing-form,.ws-pricing-result{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-pricing-image{grid-column:1/-1}}
+@media(max-width:560px){.ws-pricing-summary,.ws-pricing-body{padding:12px}.ws-pricing-summary{gap:6px}.ws-pricing-summary strong{font-size:14px}.ws-pricing-summary .ws-pricing-badge{display:none}.ws-pricing-form{grid-template-columns:minmax(0,1fr)}.ws-pricing-head select{min-width:0;flex-basis:100%}.ws-pricing-actions button{flex:1 1 100%}.ws-pricing-share .ws-row>*{flex:1 1 100%;justify-content:center}.ws-pricing-kpi{padding:10px}.ws-pricing-kpi strong{font-size:19px}}
+
+/* Destination photo guidance and preview, kept separate from the saved URL. */
+.ws-pricing-form .ws-pricing-image{grid-column:1/-1}
+.ws-cover-help{grid-column:1/-1;display:flex;gap:15px;align-items:flex-start;padding:14px;border:1px solid #385b75;border-radius:15px;background:linear-gradient(135deg,#122a3d,#152133)}
+.ws-cover-help .ws-cover-copy{flex:1;min-width:0}
+.ws-cover-help strong{color:#a8d9fc;font-size:14px}
+.ws-cover-image{width:190px;height:120px;object-fit:cover;border-radius:12px;border:1px solid #507c99}
+.ws-cover-url{display:block;width:100%;min-width:0;margin:8px 0;padding:9px 11px;border:1px solid #385b75;border-radius:8px;background:#0f1a2c;color:#b6dafa;font:inherit;font-size:11px}
+.ws-cover-help .ws-row{flex-wrap:wrap;gap:8px}
+.ws-cover-help a{text-decoration:none;display:inline-flex;align-items:center}
+.ws-pricing-share{padding:17px;border:1px solid #355c59;background:linear-gradient(135deg,#162d34,#142336);border-radius:16px}
+.ws-pricing-share .ws-whatsapp-draft{background:#10261f;color:#d7f4e5;border-color:#3a6759;line-height:1.7}
+.ws-wa-send{margin-top:17px;border:1px solid #41665d;background:rgba(13,34,39,.65);padding:14px;border-radius:14px;display:grid;gap:10px}
+.ws-wa-send strong{color:#a8f3d7}
+.ws-wa-send .ws-wa-recipients{margin:0;min-height:84px}
+.ws-wa-consent{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.55;color:#dfede8;cursor:pointer}
+.ws-wa-consent input{flex:none;accent-color:#3dd5ad;margin-top:3px}
+.ws-wa-send-button{justify-self:start;background:linear-gradient(135deg,#087d62,#135450);border:1px solid #3dba9b;color:#e3fff4}
+.ws-wa-send-button:disabled{opacity:.45;cursor:not-allowed}
+.ws-wa-results{display:grid;gap:8px}
+.ws-wa-result{padding:10px 12px;border:1px solid #44596c;border-radius:10px;background:#17293c;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+.ws-wa-result small{color:#c3cfe0;font-size:12px}
+.ws-wa-result[data-state=rejected]{border-color:#a45b68}
+.ws-wa-result[data-state=unconfirmed]{border-color:#ae8750}
+.ws-wa-result[data-state=simulated],.ws-wa-result[data-state=accepted]{border-color:#469b86}
+@media(max-width:560px){.ws-cover-help{flex-direction:column}.ws-cover-image{width:100%;height:150px}.ws-cover-copy{width:100%}.ws-wa-send-button{width:100%}}

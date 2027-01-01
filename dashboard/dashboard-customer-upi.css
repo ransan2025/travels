@@ -1,0 +1,2760 @@
+/* =========================================================
+   RANSAN CUSTOMER UPI VERIFICATION V1
+   ========================================================= */
+
+.customerUPIVerificationModal {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483400;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background:
+        rgba(2, 7, 15, .82);
+
+    backdrop-filter:
+        blur(18px);
+}
+
+
+.customerUPIVerificationModal.active {
+    display: flex;
+}
+
+
+.customerUPIVerificationPanel {
+    width: min(1180px, 100%);
+    max-height: 92vh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(255,255,255,.09);
+
+    border-radius: 26px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(10,20,35,.98),
+            rgba(4,10,20,.98)
+        );
+
+    box-shadow:
+        0 32px 100px rgba(0,0,0,.6);
+}
+
+
+.customerUPIVerificationHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 24px 26px;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.08);
+}
+
+
+.customerUPIVerificationHeaderLeft {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+
+.customerUPIVerificationIcon {
+    width: 52px;
+    height: 52px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 17px;
+
+    font-size: 25px;
+    font-weight: 800;
+
+    background:
+        rgba(34,197,94,.12);
+
+    border:
+        1px solid rgba(34,197,94,.28);
+
+    color:
+        #86efac;
+}
+
+
+.customerUPIVerificationEyebrow {
+    margin-bottom: 5px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .16em;
+
+    color:
+        #22c55e;
+}
+
+
+.customerUPIVerificationHeader h2 {
+    margin: 0;
+
+    font-size: 21px;
+    color: #f8fafc;
+}
+
+
+.customerUPIVerificationHeader p {
+    margin: 6px 0 0;
+
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+
+.customerUPIVerificationHeaderActions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.customerUPIVerificationEnvironment {
+    padding: 7px 11px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    color: #86efac;
+
+    background:
+        rgba(34,197,94,.10);
+
+    border:
+        1px solid rgba(34,197,94,.24);
+}
+
+
+.customerUPIVerificationRefresh,
+.customerUPIVerificationClose {
+    width: 38px;
+    height: 38px;
+
+    border: 0;
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    color: #e2e8f0;
+
+    background:
+        rgba(255,255,255,.06);
+}
+
+
+.customerUPIVerificationRefresh:hover,
+.customerUPIVerificationClose:hover {
+    background:
+        rgba(255,255,255,.11);
+}
+
+
+.customerUPIVerificationSummary {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+
+    padding: 18px 26px;
+}
+
+
+.customerUPIVerificationStat {
+    padding: 16px 18px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255,255,255,.035);
+
+    border:
+        1px solid rgba(255,255,255,.07);
+}
+
+
+.customerUPIVerificationStat small {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+
+.customerUPIVerificationStat strong {
+    font-size: 22px;
+    color: #f8fafc;
+}
+
+
+.customerUPIVerificationTableWrap {
+    overflow: auto;
+
+    padding:
+        0 26px 24px;
+}
+
+
+.customerUPIVerificationTable {
+    width: 100%;
+    min-width: 900px;
+
+    border-collapse: collapse;
+}
+
+
+.customerUPIVerificationTable th {
+    padding: 12px;
+
+    text-align: left;
+
+    font-size: 10px;
+    letter-spacing: .08em;
+
+    color: #64748b;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.08);
+}
+
+
+.customerUPIVerificationTable td {
+    padding: 15px 12px;
+
+    font-size: 12px;
+    color: #cbd5e1;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.055);
+}
+
+
+.customerUPIReference {
+    font-family: monospace;
+    font-weight: 700;
+
+    color: #f8fafc;
+}
+
+
+.customerUPIMethodBadge {
+    display: inline-flex;
+
+    padding: 5px 9px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    background:
+        rgba(59,130,246,.12);
+
+    color:
+        #93c5fd;
+}
+
+
+.customerUPIVerifyBtn,
+.customerUPIRejectBtn {
+    border: 0;
+
+    padding: 8px 11px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+.customerUPIVerifyBtn {
+    color: #052e16;
+
+    background:
+        #86efac;
+}
+
+
+.customerUPIRejectBtn {
+    margin-left: 6px;
+
+    color: #fecaca;
+
+    background:
+        rgba(239,68,68,.13);
+
+    border:
+        1px solid rgba(239,68,68,.22);
+}
+
+
+.customerUPIVerifyBtn:disabled,
+.customerUPIRejectBtn:disabled {
+    opacity: .45;
+    cursor: wait;
+}
+
+
+.customerUPIVerificationLoading,
+.customerUPIVerificationEmpty {
+    margin: 12px 26px 24px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    border-radius: 18px;
+
+    color: #94a3b8;
+
+    background:
+        rgba(255,255,255,.025);
+}
+
+
+.customerUPIVerificationEmpty strong,
+.customerUPIVerificationEmpty span {
+    display: block;
+}
+
+
+.customerUPIVerificationEmptyIcon {
+    margin-bottom: 10px;
+
+    font-size: 28px;
+    color: #4ade80;
+}
+
+
+.customerUPIVerificationStatus {
+    margin: 0 26px 18px;
+
+    padding: 12px 14px;
+
+    border-radius: 12px;
+
+    font-size: 12px;
+}
+
+
+.customerUPIVerificationStatus.success {
+    color: #86efac;
+
+    background:
+        rgba(34,197,94,.10);
+
+    border:
+        1px solid rgba(34,197,94,.22);
+}
+
+
+.customerUPIVerificationStatus.error {
+    color: #fecaca;
+
+    background:
+        rgba(239,68,68,.10);
+
+    border:
+        1px solid rgba(239,68,68,.22);
+}
+
+
+.customerUPIVerificationFooter {
+    padding: 14px 26px;
+
+    border-top:
+        1px solid rgba(255,255,255,.07);
+
+    font-size: 11px;
+    color: #64748b;
+}
+
+
+.customerUPIPendingBadge {
+    min-width: 21px;
+    height: 21px;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 6px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    background: #ef4444;
+    color: #fff;
+}
+
+
+.customerUPIPendingBadge:not([hidden]) {
+    display: inline-flex;
+}
+
+
+@media (max-width: 760px) {
+
+    .customerUPIVerificationModal {
+        padding: 10px;
+    }
+
+    .customerUPIVerificationHeader {
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .customerUPIVerificationHeader p {
+        display: none;
+    }
+
+    .customerUPIVerificationSummary {
+        padding: 14px 18px;
+    }
+
+    .customerUPIVerificationTableWrap {
+        padding:
+            0 18px 18px;
+    }
+
+}
+
+/* =========================================================
+   RANSAN HEADER — UPI VERIFY NAV BUTTON
+   ---------------------------------------------------------
+   IMPORTANT:
+   Geometry comes from the shared .dashNavBtn class.
+   This block only supplies UPI-specific visual identity.
+   ========================================================= */
+
+#customerUPIVerificationNavButton.dashNavUPIVerification {
+
+    position:
+        relative !important;
+
+    width:
+        auto !important;
+
+    min-width:
+        0 !important;
+
+    max-width:
+        none !important;
+
+    height:
+        auto !important;
+
+    min-height:
+        0 !important;
+
+    flex:
+        0 0 auto !important;
+
+    /*
+     * Keep exactly the same physical sizing rules
+     * supplied by dashboard's .dashNavBtn.
+     */
+
+    padding:
+        inherit;
+
+    margin:
+        0;
+
+    /*
+     * Premium RanSan UPI identity.
+     * Dark base like other navigation buttons,
+     * rather than a large solid purple block.
+     */
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(22, 36, 68, .96),
+            rgba(24, 20, 55, .96)
+        ) !important;
+
+    border:
+        1px solid
+        rgba(139, 92, 246, .28) !important;
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255,255,255,.035),
+        0 8px 24px
+        rgba(0,0,0,.12) !important;
+
+    overflow:
+        visible !important;
+
+    isolation:
+        isolate;
+}
+
+
+/* =========================================================
+   UPI BUTTON HOVER
+   ========================================================= */
+
+#customerUPIVerificationNavButton.dashNavUPIVerification:hover {
+
+    transform:
+        translateY(-1px);
+
+    border-color:
+        rgba(139,92,246,.48) !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(31, 48, 88, .98),
+            rgba(39, 27, 78, .98)
+        ) !important;
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255,255,255,.05),
+        0 12px 28px
+        rgba(0,0,0,.18) !important;
+}
+
+
+/* =========================================================
+   UPI ICON
+   ========================================================= */
+
+#customerUPIVerificationNavButton
+.dashNavIcon {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(99,102,241,.22),
+            rgba(139,92,246,.13)
+        ) !important;
+
+    border:
+        1px solid
+        rgba(139,92,246,.22) !important;
+
+    color:
+        #ddd6fe !important;
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255,255,255,.04) !important;
+}
+
+
+/* =========================================================
+   UPI TEXT
+   ========================================================= */
+
+#customerUPIVerificationNavButton
+.dashNavCopy {
+
+    min-width:
+        0;
+}
+
+
+#customerUPIVerificationNavButton
+.dashNavCopy strong {
+
+    color:
+        #f8fafc !important;
+
+    white-space:
+        nowrap;
+}
+
+
+#customerUPIVerificationNavButton
+.dashNavCopy small {
+
+    color:
+        #a5b4fc !important;
+
+    white-space:
+        nowrap;
+}
+
+
+/* =========================================================
+   PENDING PAYMENT BADGE
+   ========================================================= */
+
+#customerUPIVerificationNavButton
+.customerUPIPendingBadge {
+
+    position:
+        absolute;
+
+    top:
+        -8px;
+
+    right:
+        -7px;
+
+    z-index:
+        5;
+
+    box-sizing:
+        border-box;
+
+    min-width:
+        26px;
+
+    height:
+        26px;
+
+    padding:
+        0 7px;
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        3px solid
+        #07111f;
+
+    border-radius:
+        999px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fb3b4a,
+            #dc2626
+        );
+
+    color:
+        #ffffff;
+
+    font-size:
+        11px;
+
+    line-height:
+        1;
+
+    font-weight:
+        900;
+
+    box-shadow:
+        0 5px 14px
+        rgba(220,38,38,.34);
+}
+
+
+/*
+ * Respect the HTML hidden attribute.
+ */
+
+#customerUPIVerificationNavButton
+.customerUPIPendingBadge[hidden] {
+
+    display:
+        none !important;
+}
+
+/* =========================================================
+   RANSAN ADMIN UPI PAYMENT CONFIRMATION MODAL
+   Premium Dark Payment Verification
+   ========================================================= */
+
+
+/* =========================================================
+   MODAL SHELL
+   ========================================================= */
+
+.customerUPIAdminConfirmModal {
+
+    position: fixed !important;
+
+    inset: 0 !important;
+
+    z-index: 2147483646 !important;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    padding: 24px;
+
+    visibility: hidden;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    isolation: isolate;
+
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+}
+
+
+/* =========================================================
+   ACTIVE STATE
+   ========================================================= */
+
+.customerUPIAdminConfirmModal.active {
+
+    display: flex !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    pointer-events: auto !important;
+
+}
+
+
+/* =========================================================
+   BACKDROP
+   ========================================================= */
+
+.customerUPIAdminConfirmBackdrop {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(30, 64, 175, .10),
+            transparent 38%
+        ),
+        rgba(1, 6, 14, .88);
+
+    backdrop-filter:
+        blur(12px);
+
+    -webkit-backdrop-filter:
+        blur(12px);
+
+}
+
+
+/* =========================================================
+   CONFIRMATION CARD
+   ========================================================= */
+
+.customerUPIAdminConfirmCard {
+
+    position: relative;
+
+    z-index: 1;
+
+    width: min(580px, 100%);
+
+    max-height: calc(100vh - 48px);
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    border:
+        1px solid
+        rgba(148, 163, 184, .16);
+
+    border-radius: 26px;
+
+    background:
+        linear-gradient(
+            155deg,
+            rgba(11, 22, 38, .995),
+            rgba(5, 13, 25, .995)
+        );
+
+    box-shadow:
+        0 35px 100px
+        rgba(0, 0, 0, .68),
+        0 0 0 1px
+        rgba(255, 255, 255, .025),
+        inset 0 1px 0
+        rgba(255, 255, 255, .045);
+
+    color: #e5edf8;
+
+    animation:
+        customerUPIConfirmEnter
+        .22s
+        ease-out;
+
+}
+
+
+/* =========================================================
+   ENTRANCE
+   ========================================================= */
+
+@keyframes customerUPIConfirmEnter {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(12px)
+            scale(.975);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.customerUPIAdminConfirmTop {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        58px
+        minmax(0, 1fr)
+        40px;
+
+    align-items: start;
+
+    gap: 16px;
+
+    padding:
+        24px
+        24px
+        21px;
+
+    border-bottom:
+        1px solid
+        rgba(148, 163, 184, .10);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, .025),
+            transparent
+        );
+
+}
+
+
+/* =========================================================
+   PAYMENT ICON
+   ========================================================= */
+
+.customerUPIAdminConfirmIcon {
+
+    width: 56px;
+
+    height: 56px;
+
+    display: grid;
+
+    place-items: center;
+
+    box-sizing: border-box;
+
+    border:
+        1px solid
+        rgba(34, 197, 94, .28);
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(34, 197, 94, .16),
+            rgba(16, 185, 129, .07)
+        );
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, .045);
+
+    color: #6ee7b7;
+
+    font-size: 27px;
+
+    line-height: 1;
+
+    font-weight: 800;
+
+}
+
+
+/* =========================================================
+   HEADER COPY
+   ========================================================= */
+
+.customerUPIAdminConfirmHeading {
+
+    min-width: 0;
+
+}
+
+
+.customerUPIAdminConfirmEyebrow {
+
+    margin:
+        1px
+        0
+        6px;
+
+    color: #34d399;
+
+    font-size: 10px;
+
+    line-height: 1.4;
+
+    font-weight: 800;
+
+    letter-spacing: .16em;
+
+    text-transform: uppercase;
+
+}
+
+
+.customerUPIAdminConfirmTop h3 {
+
+    margin: 0;
+
+    color: #f8fafc;
+
+    font-size: 22px;
+
+    line-height: 1.25;
+
+    font-weight: 800;
+
+    letter-spacing: -.02em;
+
+}
+
+
+.customerUPIAdminConfirmTop p {
+
+    margin:
+        7px
+        0
+        0;
+
+    max-width: 410px;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    font-weight: 500;
+
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+.customerUPIAdminConfirmClose {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: grid;
+
+    place-items: center;
+
+    box-sizing: border-box;
+
+    padding: 0;
+
+    border:
+        1px solid
+        rgba(148, 163, 184, .12);
+
+    border-radius: 12px;
+
+    outline: none;
+
+    background:
+        rgba(255, 255, 255, .045);
+
+    color: #94a3b8;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 22px;
+
+    line-height: 1;
+
+    transition:
+        background .18s ease,
+        border-color .18s ease,
+        color .18s ease,
+        transform .18s ease;
+
+}
+
+
+.customerUPIAdminConfirmClose:hover {
+
+    color: #f8fafc;
+
+    border-color:
+        rgba(248, 113, 113, .25);
+
+    background:
+        rgba(239, 68, 68, .10);
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+/* =========================================================
+   PAYMENT DETAILS
+   ========================================================= */
+
+.customerUPIAdminConfirmDetails {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+    padding:
+        20px
+        24px
+        0;
+
+}
+
+
+/* DETAIL CARD */
+
+.customerUPIAdminConfirmDetails > div {
+
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    padding:
+        14px
+        15px;
+
+    border:
+        1px solid
+        rgba(148, 163, 184, .10);
+
+    border-radius: 15px;
+
+    background:
+        rgba(255, 255, 255, .028);
+
+}
+
+
+/* UTR FULL WIDTH */
+
+.customerUPIAdminConfirmDetails > div.reference {
+
+    grid-column:
+        1 / -1;
+
+    border-color:
+        rgba(96, 165, 250, .16);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(59, 130, 246, .075),
+            rgba(99, 102, 241, .035)
+        );
+
+}
+
+
+/* DETAIL LABEL */
+
+.customerUPIAdminConfirmDetails span {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    line-height: 1.3;
+
+    font-weight: 800;
+
+    letter-spacing: .07em;
+
+    text-transform: uppercase;
+
+}
+
+
+/* DETAIL VALUE */
+
+.customerUPIAdminConfirmDetails strong {
+
+    display: block;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+
+    color: #f1f5f9;
+
+    font-size: 13px;
+
+    line-height: 1.45;
+
+    font-weight: 750;
+
+}
+
+
+/* UTR EMPHASIS */
+
+.customerUPIAdminConfirmDetails
+.reference strong {
+
+    color: #bfdbfe;
+
+    font-family:
+        ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        Monaco,
+        Consolas,
+        monospace;
+
+    font-size: 14px;
+
+    letter-spacing: .035em;
+
+}
+
+
+/* =========================================================
+   WARNING / VERIFICATION NOTICE
+   ========================================================= */
+
+.customerUPIAdminConfirmWarning {
+
+    display: grid;
+
+    grid-template-columns:
+        38px
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 12px;
+
+    margin:
+        16px
+        24px
+        0;
+
+    padding:
+        14px;
+
+    box-sizing: border-box;
+
+    border:
+        1px solid
+        rgba(245, 158, 11, .20);
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245, 158, 11, .085),
+            rgba(245, 158, 11, .035)
+        );
+
+}
+
+
+/* WARNING ICON */
+
+.customerUPIAdminConfirmWarning > span {
+
+    width: 36px;
+
+    height: 36px;
+
+    display: grid;
+
+    place-items: center;
+
+    border:
+        1px solid
+        rgba(245, 158, 11, .22);
+
+    border-radius: 12px;
+
+    background:
+        rgba(245, 158, 11, .10);
+
+    color: #fbbf24;
+
+    font-size: 16px;
+
+    line-height: 1;
+
+    font-weight: 900;
+
+}
+
+
+/* WARNING TITLE */
+
+.customerUPIAdminConfirmWarning strong {
+
+    display: block;
+
+    margin:
+        1px
+        0
+        4px;
+
+    color: #fde68a;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    font-weight: 800;
+
+}
+
+
+/* WARNING DESCRIPTION */
+
+.customerUPIAdminConfirmWarning small {
+
+    display: block;
+
+    color: #a8a29e;
+
+    font-size: 11px;
+
+    line-height: 1.55;
+
+    font-weight: 500;
+
+}
+
+
+/* =========================================================
+   STATUS MESSAGE
+   ========================================================= */
+
+.customerUPIAdminConfirmStatus {
+
+    margin:
+        16px
+        24px
+        0;
+
+    padding:
+        12px
+        14px;
+
+    box-sizing: border-box;
+
+    border-radius: 13px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    font-weight: 650;
+
+}
+
+
+.customerUPIAdminConfirmStatus[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* LOADING */
+
+.customerUPIAdminConfirmStatus.loading {
+
+    color: #bfdbfe;
+
+    border:
+        1px solid
+        rgba(59, 130, 246, .22);
+
+    background:
+        rgba(59, 130, 246, .08);
+
+}
+
+
+/* SUCCESS */
+
+.customerUPIAdminConfirmStatus.success {
+
+    color: #86efac;
+
+    border:
+        1px solid
+        rgba(34, 197, 94, .24);
+
+    background:
+        rgba(34, 197, 94, .09);
+
+}
+
+
+/* ERROR */
+
+.customerUPIAdminConfirmStatus.error {
+
+    color: #fecaca;
+
+    border:
+        1px solid
+        rgba(239, 68, 68, .24);
+
+    background:
+        rgba(239, 68, 68, .09);
+
+}
+
+
+/* =========================================================
+   FOOTER ACTIONS
+   ========================================================= */
+
+.customerUPIAdminConfirmActions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+    padding:
+        17px
+        24px
+        21px;
+
+    border-top:
+        1px solid
+        rgba(148, 163, 184, .09);
+
+}
+
+
+/* =========================================================
+   COMMON BUTTON RESET
+   ========================================================= */
+
+.customerUPIAdminCancelBtn,
+.customerUPIAdminVerifyBtn {
+
+    min-height: 42px;
+
+    box-sizing: border-box;
+
+    padding:
+        0
+        17px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    line-height: 1;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+
+    transition:
+        transform .18s ease,
+        border-color .18s ease,
+        background .18s ease,
+        box-shadow .18s ease,
+        opacity .18s ease;
+
+}
+
+
+/* =========================================================
+   CANCEL BUTTON
+   ========================================================= */
+
+.customerUPIAdminCancelBtn {
+
+    border:
+        1px solid
+        rgba(148, 163, 184, .14);
+
+    background:
+        rgba(255, 255, 255, .045);
+
+    color: #cbd5e1;
+
+}
+
+
+.customerUPIAdminCancelBtn:hover {
+
+    border-color:
+        rgba(148, 163, 184, .25);
+
+    background:
+        rgba(255, 255, 255, .075);
+
+    color: #f8fafc;
+
+}
+
+
+/* =========================================================
+   VERIFY BUTTON
+   ========================================================= */
+
+.customerUPIAdminVerifyBtn {
+
+    border:
+        1px solid
+        rgba(52, 211, 153, .30);
+
+    background:
+        linear-gradient(
+            135deg,
+            #10b981,
+            #059669
+        );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 9px 22px
+        rgba(5, 150, 105, .20),
+        inset 0 1px 0
+        rgba(255, 255, 255, .16);
+
+}
+
+
+.customerUPIAdminVerifyBtn:hover:not(:disabled) {
+
+    transform:
+        translateY(-1px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #34d399,
+            #059669
+        );
+
+    box-shadow:
+        0 12px 26px
+        rgba(5, 150, 105, .26),
+        inset 0 1px 0
+        rgba(255, 255, 255, .18);
+
+}
+
+
+/* DISABLED / PROCESSING */
+
+.customerUPIAdminVerifyBtn:disabled {
+
+    cursor: wait;
+
+    opacity: .60;
+
+    transform: none;
+
+}
+
+
+/* =========================================================
+   KEYBOARD FOCUS
+   ========================================================= */
+
+.customerUPIAdminConfirmClose:focus-visible,
+.customerUPIAdminCancelBtn:focus-visible,
+.customerUPIAdminVerifyBtn:focus-visible {
+
+    outline:
+        2px solid
+        rgba(96, 165, 250, .80);
+
+    outline-offset:
+        2px;
+
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+.customerUPIAdminConfirmCard::-webkit-scrollbar {
+
+    width: 7px;
+
+}
+
+
+.customerUPIAdminConfirmCard::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+
+.customerUPIAdminConfirmCard::-webkit-scrollbar-thumb {
+
+    border-radius: 999px;
+
+    background:
+        rgba(148, 163, 184, .20);
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .customerUPIAdminConfirmModal {
+
+        padding: 14px;
+
+    }
+
+
+    .customerUPIAdminConfirmCard {
+
+        width: 100%;
+
+        max-height:
+            calc(100vh - 28px);
+
+        border-radius: 22px;
+
+    }
+
+
+    .customerUPIAdminConfirmTop {
+
+        grid-template-columns:
+            50px
+            minmax(0, 1fr)
+            36px;
+
+        gap: 12px;
+
+        padding:
+            19px
+            18px
+            17px;
+
+    }
+
+
+    .customerUPIAdminConfirmIcon {
+
+        width: 48px;
+
+        height: 48px;
+
+        border-radius: 15px;
+
+        font-size: 23px;
+
+    }
+
+
+    .customerUPIAdminConfirmTop h3 {
+
+        font-size: 19px;
+
+    }
+
+
+    .customerUPIAdminConfirmDetails {
+
+        grid-template-columns:
+            1fr;
+
+        padding:
+            16px
+            18px
+            0;
+
+    }
+
+
+    .customerUPIAdminConfirmDetails > div.reference {
+
+        grid-column: auto;
+
+    }
+
+
+    .customerUPIAdminConfirmWarning {
+
+        margin:
+            14px
+            18px
+            0;
+
+    }
+
+
+    .customerUPIAdminConfirmStatus {
+
+        margin:
+            14px
+            18px
+            0;
+
+    }
+
+
+    .customerUPIAdminConfirmActions {
+
+        padding:
+            15px
+            18px
+            18px;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .customerUPIAdminConfirmModal {
+
+        align-items: flex-end;
+
+        padding: 8px;
+
+    }
+
+
+    .customerUPIAdminConfirmCard {
+
+        max-height:
+            calc(100vh - 16px);
+
+        border-radius:
+            22px
+            22px
+            18px
+            18px;
+
+    }
+
+
+    .customerUPIAdminConfirmTop {
+
+        grid-template-columns:
+            46px
+            minmax(0, 1fr)
+            34px;
+
+        padding:
+            17px
+            15px
+            15px;
+
+    }
+
+
+    .customerUPIAdminConfirmIcon {
+
+        width: 44px;
+
+        height: 44px;
+
+        border-radius: 14px;
+
+        font-size: 21px;
+
+    }
+
+
+    .customerUPIAdminConfirmTop h3 {
+
+        font-size: 18px;
+
+    }
+
+
+    .customerUPIAdminConfirmTop p {
+
+        font-size: 11px;
+
+    }
+
+
+    .customerUPIAdminConfirmDetails {
+
+        gap: 9px;
+
+        padding:
+            14px
+            15px
+            0;
+
+    }
+
+
+    .customerUPIAdminConfirmDetails > div {
+
+        padding:
+            12px
+            13px;
+
+    }
+
+
+    .customerUPIAdminConfirmWarning {
+
+        grid-template-columns:
+            34px
+            minmax(0, 1fr);
+
+        gap: 10px;
+
+        margin:
+            12px
+            15px
+            0;
+
+        padding: 12px;
+
+    }
+
+
+    .customerUPIAdminConfirmWarning > span {
+
+        width: 32px;
+
+        height: 32px;
+
+        border-radius: 10px;
+
+    }
+
+
+    .customerUPIAdminConfirmStatus {
+
+        margin:
+            12px
+            15px
+            0;
+
+    }
+
+
+    .customerUPIAdminConfirmActions {
+
+        display: grid;
+
+        grid-template-columns:
+            1fr
+            1.35fr;
+
+        gap: 8px;
+
+        margin-top: 16px;
+
+        padding:
+            14px
+            15px
+            16px;
+
+    }
+
+
+    .customerUPIAdminCancelBtn,
+    .customerUPIAdminVerifyBtn {
+
+        width: 100%;
+
+        min-width: 0;
+
+        padding:
+            0
+            10px;
+
+    }
+
+}
+
+/*=========================================================
+CUSTOMER UPI
+ADMIN REJECTION MODAL
+=========================================================*/
+
+.customerUPIAdminRejectModal {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+
+    z-index: 2147483646;
+
+    transition:
+        opacity 0.18s ease,
+        visibility 0.18s ease;
+}
+
+
+.customerUPIAdminRejectModal.active {
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+/*---------------------------------------------------------
+BACKDROP
+---------------------------------------------------------*/
+
+.customerUPIAdminRejectBackdrop {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(239, 68, 68, 0.08),
+            transparent 42%
+        ),
+        rgba(2, 6, 12, 0.86);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+
+/*---------------------------------------------------------
+CARD
+---------------------------------------------------------*/
+
+.customerUPIAdminRejectCard {
+    position: relative;
+
+    width: min(100%, 660px);
+    max-height: calc(100vh - 48px);
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    border:
+        1px solid rgba(248, 113, 113, 0.18);
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17, 22, 31, 0.99),
+            rgba(8, 12, 18, 0.995)
+        );
+
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.58),
+        0 0 0 1px rgba(255, 255, 255, 0.025),
+        0 0 60px rgba(239, 68, 68, 0.05);
+
+    color: #f8fafc;
+
+    transform:
+        translateY(12px)
+        scale(0.985);
+
+    opacity: 0;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+.customerUPIAdminRejectModal.active
+.customerUPIAdminRejectCard {
+    transform:
+        translateY(0)
+        scale(1);
+
+    opacity: 1;
+}
+
+
+/*---------------------------------------------------------
+HEADER
+---------------------------------------------------------*/
+
+.customerUPIAdminRejectHeader {
+    display: grid;
+
+    grid-template-columns:
+        52px
+        minmax(0, 1fr)
+        40px;
+
+    gap: 15px;
+
+    align-items: start;
+
+    padding:
+        24px
+        24px
+        20px;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.07);
+}
+
+
+.customerUPIAdminRejectIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    border:
+        1px solid rgba(248, 113, 113, 0.24);
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(127, 29, 29, 0.38),
+            rgba(69, 10, 10, 0.3)
+        );
+
+    color: #fca5a5;
+
+    font-size: 23px;
+    font-weight: 800;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+
+.customerUPIAdminRejectHeading {
+    min-width: 0;
+}
+
+
+.customerUPIAdminRejectEyebrow {
+    margin-bottom: 5px;
+
+    color: #f87171;
+
+    font-size: 11px;
+    line-height: 1.2;
+
+    font-weight: 800;
+
+    letter-spacing: 0.14em;
+
+    text-transform: uppercase;
+}
+
+
+.customerUPIAdminRejectHeading h2 {
+    margin: 0;
+
+    color: #f8fafc;
+
+    font-size: 22px;
+    line-height: 1.25;
+
+    font-weight: 800;
+}
+
+
+.customerUPIAdminRejectHeading p {
+    margin:
+        6px
+        0
+        0;
+
+    color: #94a3b8;
+
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+
+.customerUPIAdminRejectClose {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    padding: 0;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 12px;
+
+    background:
+        rgba(255, 255, 255, 0.035);
+
+    color: #94a3b8;
+
+    cursor: pointer;
+
+    font-size: 23px;
+    line-height: 1;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s ease;
+}
+
+
+.customerUPIAdminRejectClose:hover:not(:disabled) {
+    border-color:
+        rgba(248, 113, 113, 0.24);
+
+    background:
+        rgba(239, 68, 68, 0.09);
+
+    color: #fecaca;
+
+    transform: translateY(-1px);
+}
+
+
+/*---------------------------------------------------------
+BODY
+---------------------------------------------------------*/
+
+.customerUPIAdminRejectBody {
+    padding: 22px 24px;
+}
+
+
+/*---------------------------------------------------------
+PAYMENT DETAILS
+---------------------------------------------------------*/
+
+.customerUPIAdminRejectGrid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+
+.customerUPIAdminRejectDetail {
+    min-width: 0;
+
+    padding: 14px 15px;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.065);
+
+    border-radius: 14px;
+
+    background:
+        rgba(255, 255, 255, 0.025);
+}
+
+
+.customerUPIAdminRejectDetailWide {
+    grid-column:
+        1 / -1;
+}
+
+
+.customerUPIAdminRejectDetail span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #64748b;
+
+    font-size: 10px;
+    line-height: 1.2;
+
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+}
+
+
+.customerUPIAdminRejectDetail strong {
+    display: block;
+
+    overflow-wrap: anywhere;
+
+    color: #e2e8f0;
+
+    font-size: 14px;
+    line-height: 1.4;
+
+    font-weight: 700;
+}
+
+
+.customerUPIAdminRejectDetail
+.customerUPIAdminRejectAmount {
+    color: #fbbf24;
+
+    font-size: 18px;
+}
+
+
+/*---------------------------------------------------------
+REJECTION REASON
+---------------------------------------------------------*/
+
+.customerUPIAdminRejectReasonGroup {
+    margin-top: 18px;
+}
+
+
+.customerUPIAdminRejectReasonGroup label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #cbd5e1;
+
+    font-size: 12px;
+    font-weight: 750;
+}
+
+
+.customerUPIAdminRejectReasonGroup label em {
+    color: #f87171;
+
+    font-style: normal;
+}
+
+
+.customerUPIAdminRejectReason {
+    display: block;
+
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 105px;
+
+    resize: vertical;
+
+    padding: 13px 14px;
+
+    border:
+        1px solid rgba(148, 163, 184, 0.16);
+
+    border-radius: 14px;
+
+    outline: none;
+
+    background:
+        rgba(2, 6, 12, 0.55);
+
+    color: #f8fafc;
+
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.55;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+}
+
+
+.customerUPIAdminRejectReason::placeholder {
+    color: #475569;
+}
+
+
+.customerUPIAdminRejectReason:focus {
+    border-color:
+        rgba(248, 113, 113, 0.52);
+
+    background:
+        rgba(2, 6, 12, 0.76);
+
+    box-shadow:
+        0 0 0 3px rgba(239, 68, 68, 0.08);
+}
+
+
+.customerUPIAdminRejectReason.invalid {
+    border-color:
+        rgba(248, 113, 113, 0.78);
+
+    box-shadow:
+        0 0 0 3px rgba(239, 68, 68, 0.09);
+}
+
+
+.customerUPIAdminRejectReasonMeta {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-top: 7px;
+
+    color: #64748b;
+
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+
+/*---------------------------------------------------------
+WARNING
+---------------------------------------------------------*/
+
+.customerUPIAdminRejectWarning {
+    display: grid;
+
+    grid-template-columns:
+        34px
+        minmax(0, 1fr);
+
+    gap: 11px;
+
+    margin-top: 18px;
+
+    padding: 13px 14px;
+
+    border:
+        1px solid rgba(248, 113, 113, 0.15);
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(127, 29, 29, 0.13),
+            rgba(69, 10, 10, 0.08)
+        );
+}
+
+
+.customerUPIAdminRejectWarningIcon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 10px;
+
+    background:
+        rgba(239, 68, 68, 0.12);
+
+    color: #f87171;
+
+    font-size: 14px;
+    font-weight: 900;
+}
+
+
+.customerUPIAdminRejectWarning strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #fecaca;
+
+    font-size: 12px;
+}
+
+
+.customerUPIAdminRejectWarning p {
+    margin: 0;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/*---------------------------------------------------------
+STATUS
+---------------------------------------------------------*/
+
+.customerUPIAdminRejectStatus {
+    margin-top: 16px;
+
+    padding: 11px 13px;
+
+    border-radius: 12px;
+
+    font-size: 12px;
+    line-height: 1.45;
+
+    font-weight: 650;
+}
+
+
+.customerUPIAdminRejectStatus[hidden] {
+    display: none !important;
+}
+
+
+.customerUPIAdminRejectStatus.loading {
+    border:
+        1px solid rgba(56, 189, 248, 0.16);
+
+    background:
+        rgba(14, 116, 144, 0.11);
+
+    color: #7dd3fc;
+}
+
+
+.customerUPIAdminRejectStatus.success {
+    border:
+        1px solid rgba(74, 222, 128, 0.16);
+
+    background:
+        rgba(22, 101, 52, 0.12);
+
+    color: #86efac;
+}
+
+
+.customerUPIAdminRejectStatus.error {
+    border:
+        1px solid rgba(248, 113, 113, 0.18);
+
+    background:
+        rgba(127, 29, 29, 0.14);
+
+    color: #fca5a5;
+}
+
+
+/*---------------------------------------------------------
+FOOTER
+---------------------------------------------------------*/
+
+.customerUPIAdminRejectFooter {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding:
+        18px
+        24px
+        22px;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.065);
+
+    background:
+        rgba(2, 6, 12, 0.18);
+}
+
+
+.customerUPIAdminRejectCancel,
+.customerUPIAdminRejectConfirm {
+    min-height: 42px;
+
+    padding:
+        0
+        17px;
+
+    border-radius: 12px;
+
+    font: inherit;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        background 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        opacity 0.15s ease;
+}
+
+
+.customerUPIAdminRejectCancel {
+    border:
+        1px solid rgba(148, 163, 184, 0.14);
+
+    background:
+        rgba(255, 255, 255, 0.035);
+
+    color: #cbd5e1;
+}
+
+
+.customerUPIAdminRejectCancel:hover:not(:disabled) {
+    border-color:
+        rgba(148, 163, 184, 0.25);
+
+    background:
+        rgba(255, 255, 255, 0.06);
+}
+
+
+.customerUPIAdminRejectConfirm {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border:
+        1px solid rgba(248, 113, 113, 0.32);
+
+    background:
+        linear-gradient(
+            135deg,
+            #b91c1c,
+            #991b1b
+        );
+
+    color: #fff;
+
+    box-shadow:
+        0 10px 24px rgba(153, 27, 27, 0.2);
+}
+
+
+.customerUPIAdminRejectConfirm:hover:not(:disabled) {
+    transform: translateY(-1px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #dc2626,
+            #b91c1c
+        );
+
+    box-shadow:
+        0 13px 30px rgba(185, 28, 28, 0.26);
+}
+
+
+.customerUPIAdminRejectConfirm:disabled,
+.customerUPIAdminRejectCancel:disabled,
+.customerUPIAdminRejectClose:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/*---------------------------------------------------------
+SPINNER
+---------------------------------------------------------*/
+
+.customerUPIAdminRejectSpinner {
+    width: 14px;
+    height: 14px;
+
+    border:
+        2px solid rgba(255, 255, 255, 0.3);
+
+    border-top-color: #fff;
+
+    border-radius: 50%;
+
+    animation:
+        customerUPIRejectSpin
+        0.7s
+        linear
+        infinite;
+}
+
+
+@keyframes customerUPIRejectSpin {
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/*---------------------------------------------------------
+BODY LOCK
+---------------------------------------------------------*/
+
+body.customerUPIRejectModalOpen {
+    overflow: hidden;
+}
+
+
+/*---------------------------------------------------------
+MOBILE
+---------------------------------------------------------*/
+
+@media (
+    max-width: 640px
+) {
+
+    .customerUPIAdminRejectModal {
+        padding: 12px;
+    }
+
+
+    .customerUPIAdminRejectCard {
+        width: 100%;
+
+        max-height:
+            calc(100vh - 24px);
+
+        border-radius: 20px;
+    }
+
+
+    .customerUPIAdminRejectHeader {
+        grid-template-columns:
+            44px
+            minmax(0, 1fr)
+            36px;
+
+        gap: 11px;
+
+        padding:
+            19px
+            17px
+            16px;
+    }
+
+
+    .customerUPIAdminRejectIcon {
+        width: 44px;
+        height: 44px;
+
+        border-radius: 13px;
+    }
+
+
+    .customerUPIAdminRejectHeading h2 {
+        font-size: 19px;
+    }
+
+
+    .customerUPIAdminRejectHeading p {
+        font-size: 12px;
+    }
+
+
+    .customerUPIAdminRejectClose {
+        width: 34px;
+        height: 34px;
+    }
+
+
+    .customerUPIAdminRejectBody {
+        padding:
+            17px;
+    }
+
+
+    .customerUPIAdminRejectGrid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .customerUPIAdminRejectDetailWide {
+        grid-column:
+            auto;
+    }
+
+
+    .customerUPIAdminRejectReasonMeta {
+        display: block;
+    }
+
+
+    #customerUPIRejectReasonCount {
+        display: block;
+
+        margin-top: 4px;
+    }
+
+
+    .customerUPIAdminRejectFooter {
+        display: grid;
+
+        grid-template-columns:
+            1fr
+            1fr;
+
+        padding:
+            15px
+            17px
+            18px;
+    }
+
+
+    .customerUPIAdminRejectCancel,
+    .customerUPIAdminRejectConfirm {
+        width: 100%;
+
+        padding:
+            0
+            12px;
+    }
+
+}
