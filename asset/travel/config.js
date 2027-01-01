@@ -65,7 +65,7 @@ INDEX ENVIRONMENT
 // Default Environment
 
 const DEFAULT_ENV =
-    "test";
+    "live";
 
 
 // Read saved environment
