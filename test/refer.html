@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Your travel invitation · RanSan Travels</title>
+<style>
+*{box-sizing:border-box}
+body{min-height:100vh;margin:0;padding:clamp(16px,4vw,50px);display:grid;place-items:center;background:radial-gradient(ellipse at 5% 5%,#d4f5eb,transparent 50%),linear-gradient(135deg,#f8fbff,#e3eafb);font:500 16px/1.55 system-ui,Arial,sans-serif;color:#182940}
+main{width:min(100%,960px);background:white;display:grid;grid-template-columns:40% 60%;border-radius:28px;overflow:hidden;box-shadow:0 26px 76px #0a244623}
+aside{background:radial-gradient(ellipse at 0 90%,#0b756d,transparent 55%),linear-gradient(145deg,#0c1e37,#163762);color:white;display:flex;flex-direction:column;justify-content:space-between}
+aside,section{padding:clamp(22px,4vw,46px);min-width:0}
+.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800}
+.brand img{object-fit:contain;border-radius:12px;background:white}
+h1,h2{line-height:1.16;letter-spacing:-.04em;margin:14px 0}
+h1{font-size:clamp(30px,4vw,43px)}
+h2{font-size:clamp(25px,3vw,32px)}
+p{color:#52647a;margin:10px 0}
+aside p{color:#d3e9f6}
+small,.tag{font-weight:750;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+small{color:#a7f5e5}
+.tag{background:#dcf8ef;color:#09574d;border-radius:30px;padding:7px 12px;display:inline-block}
+svg{max-width:100%;height:auto;margin:24px 0}
+form{display:grid;gap:16px;margin:18px 0 0}
+label{display:grid;gap:6px;color:#263f60;font-weight:700;font-size:14px}
+input,select,button{font:inherit;font-size:16px;font-weight:500;min-width:0;width:100%;padding:13px;border-radius:12px;border:1px solid #c5d4e3;background:#f9fbff;color:#152c48}
+:focus-visible{outline:3px solid #219cca;outline-offset:3px}
+.check{display:flex;align-items:flex-start;gap:10px;font-weight:500;line-height:1.55}
+.check input{flex:none;margin:2px 0;width:18px;height:18px;accent-color:#067b6d}
+button{background:#076a5a;color:white;border:0;font-weight:750;cursor:pointer}
+button:hover{background:#07564d}
+button:disabled{opacity:.6;cursor:progress}
+a{color:#185d9b}
+#status{font-size:14px;color:#315478}
+#status.error{color:#94233c;background:#fff1f4;border-radius:12px;padding:12px}
+#status.ok{color:#06584e;background:#e2faf2;padding:14px;border-radius:12px}
+[hidden]{display:none!important}
+@media(max-width:705px){main{grid-template-columns:100%}aside svg,aside p,aside small{display:none}aside h1{font-size:25px;margin:16px 0 0}.brand img{width:32px;height:32px}}
+</style>
+</head>
+<body>
+<main>
+<aside>
+ <div class="brand"><img src="asset/travel/ransan-logo.png" width="44" height="44" alt="">RanSan Travels</div>
+ <div><h1>Where would you like to go?</h1><p>Tell our Chennai and Mumbai team what you have in mind. We’ll help you plan the next step.</p></div>
+ <svg viewBox="0 0 290 126" aria-hidden="true" fill="none">
+ <path d="M6 99C80 118 117 30 79 35C45 40 66 113 132 91S211 20 258 31" stroke="#83eadb" stroke-width="2" stroke-dasharray="6 6"/>
+ <circle cx="7" cy="99" r="5" fill="#adffef"/><path d="M232 33L283 10L264 61L253 40Z" fill="#e2ffff"/><path d="M253 40L283 10L259 47L254 55Z" fill="#5fcec2"/>
+ </svg>
+ <small>Chennai &nbsp; / &nbsp; Mumbai</small>
+</aside>
+<section>
+ <span class="tag" id="label">Travel invitation</span>
+ <h2 id="title">Request a callback</h2>
+ <p id="intro">A friend has shared an invitation from RanSan Travels. Send your own contact details to the travel desk.</p>
+ <p id="status" role="status" aria-live="polite">Checking your invitation…</p>
+ <form id="apply" hidden>
+  <label>Your name<input id="name" maxlength="80" autocomplete="name" required></label>
+  <label>Mobile number<input id="phone" type="tel" autocomplete="tel" maxlength="32" inputmode="tel" placeholder="Include country code, e.g. +91" required></label>
+  <label>What are you planning?<select id="interest" required><option value="">Choose a service</option><option>Tickets</option><option>Holiday</option><option>Car rental</option><option>Group travel</option><option>Other</option></select></label>
+  <input id="extra" type="text" hidden tabindex="-1" autocomplete="off">
+  <label class="check"><input type="checkbox" required id="agree"><span>I request a call from RanSan about this trip. I agree to the use of my details to handle this enquiry and check referral eligibility. My friend may receive a thank-you or credit. <a href="privacy-policy/index.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></span></label>
+  <button id="send" type="submit">Request a callback &nbsp; →</button>
+  <p style="font-size:13px">This request does not confirm a booking or sign you up for promotions.</p>
+ </form>
+</section>
+</main>
+<script src="asset/travel/config.js?v=26"></script>
+<script>
+(()=>{
+ "use strict";
+ const $=id=>document.getElementById(id),form=$("apply"),button=$("send");
+ const code=location.hash.slice(1),match=/^(TEST|LIVE)\.[a-f0-9]{32}$/.exec(code);
+ const say=(text,cls="")=>{$("status").textContent=text;$("status").className=cls;};
+ let receipt="",busy=false,done=false;
+ async function request(op,fields={}){
+   const a=await fetch(getRanSanApiUrl(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},cache:"no-store",
+     referrerPolicy:"no-referrer",redirect:"follow",body:JSON.stringify({action:"rs28Referral",env:match[1],op,code,...fields})});
+   if(!a.ok)throw Error("Network error");
+   const r=await a.json();
+   if(!r.success||r.env!==match[1]){say(r.message||"Please ask for a new invitation.","error");return false;}
+   return true;
+ }
+ form.addEventListener("submit",async e=>{
+   e.preventDefault();if(busy||done||form.hidden||!form.reportValidity())return;
+   busy=true;button.disabled=true;button.textContent="Sending request…";
+   try{
+     const ok=await request("apply",{name:$("name").value.trim(),phone:$("phone").value.trim(),interest:$("interest").value,
+       consent:$("agree").checked,trap:$("extra").value,receipt});
+     if(ok){
+       done=true;form.hidden=true;form.reset();$("title").textContent="Thank you!";
+       $("intro").textContent="We keep one referral request per mobile number.";
+       say(match[1]==="TEST"?"TEST request received. No customer was messaged.":"If this is your first request, our travel desk will follow up. No payment is needed.","ok");
+       try{history.replaceState(null,"",location.pathname);}catch(_){}
+     }
+   }catch(_){say("We couldn’t confirm the request. Retry with the same mobile number.","error");}
+   finally{busy=false;button.disabled=false;button.textContent="Request a callback →";}
+ });
+ async function start(){
+   if(!match){say("Reopen the complete invitation link from your friend.","error");return;}
+   if(match[1]==="TEST")$("label").textContent="TEST · use sample details only";
+   try{
+     receipt=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,"0")).join("");
+     if(await request("open")){say("");form.hidden=false;}
+   }catch(_){say("We couldn’t check the invitation. Please reload or ask for a current link.","error");}
+ }
+ start();
+})();
+</script>
+</body></html>
