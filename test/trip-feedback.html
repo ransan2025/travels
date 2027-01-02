@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d2442">
+<title>Your trip feedback · RanSan Travels</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 5%,#d9efff,transparent 54%),#f3f6fc;color:#132d49;font:500 16px/1.55 system-ui,sans-serif;padding:clamp(12px,5vw,48px) 12px}
+main{max-width:610px;margin:auto;background:white;border-radius:25px;overflow:hidden;box-shadow:0 22px 70px #162c4d17;border:1px solid #c9deed}
+header{padding:clamp(21px,5vw,34px);background:radial-gradient(ellipse at 100% 100%,#086974,transparent 65%),#102746;color:white}
+.brand{display:flex;align-items:center;gap:11px;font-weight:780}
+.brand img{background:white;border-radius:14px;padding:3px}
+h1{font-size:clamp(26px,6vw,34px);line-height:1.18;letter-spacing:-.04em;margin:25px 0 6px}
+header p{margin:0;color:#d7f5fb}
+#mode{background:#ffedb1;color:#623e05;padding:4px 10px;border-radius:20px;font-size:12px;margin-left:auto}
+section{padding:clamp(19px,5vw,32px)}
+fieldset{border:0;margin:0;padding:0}legend,label[for]{font-size:16px;font-weight:740;display:block;margin-bottom:9px}
+#status{font-weight:630;color:#114c7c;margin:0}#status:not(:empty){padding:12px 14px;background:#edf6ff;border-radius:14px}
+#status.error{background:#fff1df;color:#813c12}
+#status.sent{background:#e3f9ee;color:#12583f}
+form{margin-top:16px}.scores{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.scores label{position:relative;cursor:pointer}
+.scores span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;background:#f4f8fc;color:#25476d;border:1px solid #d1e0ef;border-radius:15px;font-weight:700}
+.scores span:before{content:"★";font-size:23px;color:#607692}
+.scores input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.scores input:focus-visible+span,:is(textarea,input[type=text],button,a):focus-visible{outline:3px solid #2571bd;outline-offset:3px}
+.scores input:checked+span{background:#123f70;color:white;border-color:#123f70}
+.scores input:checked+span:before{color:#ffd575}
+.captions{display:flex;justify-content:space-between;margin:5px 0 21px;font-size:13px;color:#455f78}
+textarea,input[type=text]{display:block;width:100%;background:#fbfdff;border:1px solid #b6cbdf;padding:13px;border-radius:13px;font:inherit;color:#142c48;resize:vertical}
+.check{display:flex;gap:10px;align-items:start;margin:16px 0;font-size:15px;cursor:pointer}
+input[type=checkbox]{accent-color:#145e9e;width:19px;height:19px;flex:none;margin:2px 0 0}
+small{font-size:13px;display:block;color:#496078;margin:7px 0 0}
+button{font:730 16px system-ui;color:white;background:linear-gradient(112deg,#145aa8,#00726c);border-radius:14px;border:none;cursor:pointer;width:100%;min-height:52px;margin-top:8px}
+button:disabled{opacity:.68;cursor:wait}
+footer{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #dfe9f3;padding:18px 7%;font-size:13px;color:#536b81}
+a{color:#145595} [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><img src="asset/travel/ransan-logo.png" alt="" width="43" height="43">RanSan Travels <span id="mode" hidden>TEST</span></div>
+<h1 id="heading">How was your journey?</h1>
+<p id="subtitle">Tell us what went well and what we could improve.</p>
+</header>
+<section>
+<p id="status" role="status" aria-live="polite">Checking your private invitation…</p>
+<form id="feedback" hidden autocomplete="off">
+<fieldset><legend>Rate your experience</legend>
+<div class="scores">
+<label><input type="radio" name="rating" value="1" required aria-label="1 out of 5"><span>1</span></label>
+<label><input type="radio" name="rating" value="2" aria-label="2 out of 5"><span>2</span></label>
+<label><input type="radio" name="rating" value="3" aria-label="3 out of 5"><span>3</span></label>
+<label><input type="radio" name="rating" value="4" aria-label="4 out of 5"><span>4</span></label>
+<label><input type="radio" name="rating" value="5" aria-label="5 out of 5"><span>5</span></label>
+</div><div class="captions"><span>Poor</span><span>Excellent</span></div>
+</fieldset>
+<label for="comment">Your comments <span id="optional">(optional)</span></label>
+<textarea id="comment" rows="4" maxlength="1200" placeholder="What stood out about the trip?"></textarea>
+<small>Please leave out phone numbers, booking codes, payment details and other private information.</small>
+<label class="check"><input type="checkbox" id="callback">I would like RanSan to contact me about my feedback.</label>
+<label class="check"><input type="checkbox" id="publish">RanSan may show my comment, rating, review date and chosen name on its website. This is optional.</label>
+<div id="displayBox" hidden><label for="display">Public display name</label>
+<input id="display" type="text" maxlength="70" placeholder="First name or initials"></div>
+<label class="check"><input type="checkbox" id="consent" required>I agree to RanSan storing my feedback with my booking to improve its service.</label>
+<input type="text" hidden tabindex="-1" id="website" aria-hidden="true">
+<button id="submit" type="submit">Send feedback</button>
+</form>
+<noscript>Please enable JavaScript and reopen your private invitation.</noscript>
+</section>
+<footer><span>RanSan Travels · Chennai &amp; Mumbai</span><a href="privacy-policy/index.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></footer>
+</main>
+<script src="asset/travel/config.js?v=26"></script>
+<script>
+(function(){
+  "use strict";
+  const el=id=>document.getElementById(id),form=el("feedback"),submit=el("submit");
+  const match=/^#(TEST|LIVE)\.([a-f0-9]{64})$/i.exec(location.hash);
+  try{history.replaceState(null,"",location.pathname+location.search);}catch(_){}
+  let busy=false,done=false,receipt="";
+  function message(s,style=""){
+    el("status").className=style;el("status").textContent=s;
+  }
+  async function post(op,extra={}){
+    const response=await fetch(getRanSanApiUrl(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      referrerPolicy:"no-referrer",cache:"no-store",redirect:"follow",
+      body:JSON.stringify({action:"rs26Feedback",env:match[1],token:match[2],op,...extra})});
+    if(!response.ok)throw Error();
+    const data=await response.json();
+    if(data.success!==true||data.env!==match[1])throw Error(data.message||"Check this invitation with RanSan.");
+  }
+  function permissions(){
+    const yes=el("publish").checked;
+    el("displayBox").hidden=!yes;el("display").required=yes;
+    el("comment").required=yes;el("optional").hidden=yes;
+  }
+  el("publish").addEventListener("change",permissions);
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(done||busy||form.hidden||!form.reportValidity())return;
+    const comment=el("comment").value.trim(),publish=el("publish").checked,display=el("display").value.trim();
+    if(publish&&(!comment||!display)){
+      (comment?el("display"):el("comment")).focus();
+      message("Please provide a comment and display name or turn off website permission.","error");return;
+    }
+    busy=true;submit.disabled=true;submit.textContent="Saving…";
+    try{
+      await post("submit",{rating:Number(form.elements.rating.value),consent:el("consent").checked,callback:el("callback").checked,
+        website:el("website").value,comment,publish,display:publish?display:"",receipt});
+      done=true;form.reset();form.hidden=true;
+      el("heading").textContent="Thank you for sharing.";
+      el("subtitle").textContent="Your feedback has reached the RanSan team.";
+      message(publish?"Your response is saved. Our team will review it before any publication.":"Your response is saved privately.","sent");
+    }catch(err){
+      message(/^(This link|Choose a rating|Check this invitation)/.test(err.message)?err.message:"We could not confirm receipt. Check your connection and retry on this page.","error");
+    }finally{busy=false;submit.disabled=false;submit.textContent="Send feedback";el("status").scrollIntoView({block:"center"});}
+  });
+  async function start(){
+    if(!match){message("Please reopen the full link from your RanSan message.","error");return;}
+    el("mode").hidden=match[1]!=="TEST";
+    try{
+      receipt=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+      await post("check");permissions();form.hidden=false;
+      message("Your feedback stays private unless you allow a website testimonial.");
+    }catch(e){message(e.message.startsWith("This link")?e.message:"Unable to verify this invitation. Reopen your original link or contact RanSan.","error");}
+  }
+  start();
+})();
+</script>
+</body>
+</html>
